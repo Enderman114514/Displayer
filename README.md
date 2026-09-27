@@ -1,9 +1,9 @@
 ## 介绍&emsp;Introduction
 
-这个程序可以在终端打印图片和彩色文字，灵感来源于（忘了是谁）制作的在终端运行的Minecraft。
+这个程序可以在终端打印图片和彩色文字，灵感来源于[zacoons](https://www.youtube.com/@zacoons)制作的[在终端运行的Minecraft](https://www.youtube.com/watch?v=6zfXM-6yPJQ)。
 
 This program can print images and colored text in the terminal. 
-I have inspired by a youtuber who made the Minecraft in terminal.
+I have inspired by [the video](https://www.youtube.com/watch?v=6zfXM-6yPJQ) of [zacoons](https://www.youtube.com/@zacoons).
 
 > 注：这个程序一开始只是Enderman114514为了在终端播放*Bad Apple*然后在同学们面前装13所作的 **οωο**\
 > Note: I made it just to play _Bad Apple_ in terminal and show off to my classmate at first
