@@ -104,6 +104,10 @@ LIGHT_CYAN:    Color = Color(128, 255, 255)  # 浅青色
 LIGHT:         Color = Color(170, 170, 170)  # 浅灰色
 
 
+def gotoXY(x: int, y: int):
+    print(f"\033[{y + 1};{x + 1}H", flush=False)
+
+
 def putText(content: object, x: int, y: int, fore: Color, back: Color):
     """
     打印彩色文字
@@ -177,7 +181,7 @@ class Frame:
             self.__pixels = pixels
 
     @staticmethod
-    def _drawPixel(x: int, y: int, p1: Color, p2: Color):
+    def _drawPixel(x: int, y: int, p1: Color, p2: Color, flush = False):
         """
         绘制一对像素
         :param x:  绘制的x坐标
@@ -188,7 +192,7 @@ class Frame:
         """
         print(
             f"\033[{y + 1};{x + 1}H\033[38;2;{p2}m\033[48;2;{p1}m{_CHAR}\033[0m",
-            end="", flush=False
+            end="", flush=flush
         )
 
     def setPixel(self, x: int, y: int, color: Union[int, Color]):
@@ -199,11 +203,13 @@ class Frame:
         :param color: 像素的颜色
         :return:      None
         """
-        self.__pixels[y][x] = color
+        try: self.__pixels[y][x] = color
+        except IndexError: pass
 
-    def draw(self, sx: int, sy: int):
+    def draw(self, sx: int, sy: int, flush = False):
         """
         绘制帧
+        :param flush: 是否刷新屏幕，不建议开启
         :param sx: 帧左上角的x坐标
         :param sy: 帧左上角的y坐标
         :return:   None
@@ -216,7 +222,7 @@ class Frame:
             for x in range(0, cols, 1):
                 pixel1: Color = row1[x]
                 pixel2: Color = row2[x]
-                Frame._drawPixel(x + sx, y // 2 + sy, pixel1, pixel2)
+                Frame._drawPixel(x + sx, y // 2 + sy, pixel1, pixel2, flush)
 
     def drawPixel(self, x: int, y: int, sx: int, sy: int):
         """
